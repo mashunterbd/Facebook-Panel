@@ -1,0 +1,16 @@
+[
+  {
+    "id": "mp1bihi6qoa31",
+    "videoFileName": "Video.mp4",
+    "thumbnailFileName": "Update tuum iG.png",
+    "caption": "test post facebook",
+    "videoUrl": "https://bucket.gonoshastho.de/videos/1778510966106-0c64def6-27c9-49cc-8d2e-61e8c6f6dbfd.mp4",
+    "thumbnailUrl": "https://bucket.gonoshastho.de/thumbnails/1778510970583-f31904e0-23dc-4d10-89c0-88821490bd73.png",
+    "videoKey": "videos/1778510966106-0c64def6-27c9-49cc-8d2e-61e8c6f6dbfd.mp4",
+    "thumbnailKey": "thumbnails/1778510970583-f31904e0-23dc-4d10-89c0-88821490bd73.png",
+    "postType": "now",
+    "scheduledTime": null,
+    "createdAt": "2026-05-11T14:49:32.958Z",
+    "status": "published"
+  }
+]

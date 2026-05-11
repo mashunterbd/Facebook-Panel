@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Video Publisher — Upload and publish videos to your connected page">
+  <title>Video Publisher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        <h1>Video Publisher</h1>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Settings">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button id="uploadTab" class="tab-btn active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Upload
+      </button>
+      <button id="historyTab" class="tab-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        History
+      </button>
+    </div>
+
+    <!-- Upload View -->
+    <div id="uploadView">
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+      <!-- Video Upload -->
+      <div class="upload-card">
+        <h2 class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+          Video
+        </h2>
+
+        <div id="videoDropZone" class="drop-zone">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p>Drag & drop your video here</p>
+          <span class="drop-hint">or click to browse — Max 2GB</span>
+        </div>
+        <input type="file" id="videoFileInput" accept="video/mp4,video/quicktime,video/webm,video/avi,video/x-msvideo" hidden>
+
+        <div id="videoPreviewSection" class="preview-section hidden">
+          <video id="videoPlayer" controls class="video-player"></video>
+        </div>
+
+
+
+        <div id="videoActions" class="upload-actions hidden">
+          <button id="replaceVideoBtn" class="btn btn-outline btn-sm">Replace</button>
+          <button id="cancelVideoBtn" class="btn btn-danger btn-sm">Remove</button>
+        </div>
+
+        <div id="videoRatioWarning" class="warning-msg hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          This video ratio may not be optimal for Facebook posting.
+        </div>
+
+        <div id="videoMetadata" class="metadata hidden">
+          <div class="meta-row"><span>Filename:</span> <span id="metaFilename"></span></div>
+          <div class="meta-row"><span>Size:</span> <span id="metaSize"></span></div>
+          <div class="meta-row"><span>Ratio:</span> <span id="metaRatio"></span></div>
+          <div class="meta-row"><span>Duration:</span> <span id="metaDuration"></span></div>
+        </div>
+      </div>
+
+      <!-- Thumbnail Upload -->
+      <div class="upload-card">
+        <h2 class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Thumbnail <span class="optional-tag">Optional</span>
+        </h2>
+
+        <div id="thumbDropZone" class="drop-zone drop-zone-sm">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p>Drop thumbnail here</p>
+          <span class="drop-hint">JPG, PNG, WebP — Max 10MB</span>
+        </div>
+        <input type="file" id="thumbFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+        <div id="thumbPreviewSection" class="preview-section hidden">
+          <img id="thumbPreviewImg" class="thumb-preview" alt="Thumbnail preview">
+        </div>
+
+
+
+        <div id="thumbActions" class="upload-actions hidden">
+          <button id="replaceThumbBtn" class="btn btn-outline btn-sm">Replace</button>
+          <button id="cancelThumbBtn" class="btn btn-danger btn-sm">Remove</button>
+        </div>
+
+        <div id="thumbRatioWarning" class="warning-msg hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          This thumbnail ratio may not be optimal for Facebook posting.
+        </div>
+      </div>
+    </section>
+
+    <!-- Caption -->
+    <section class="caption-section glass-card">
+      <h2 class="card-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Caption <span class="optional-tag">Optional</span>
+      </h2>
+      <textarea id="captionInput" class="caption-textarea" placeholder="Write your post caption here..." rows="4" maxlength="5000"></textarea>
+      <div class="char-count"><span id="charCount">0</span> / 5000</div>
+    </section>
+
+    <!-- Post Type -->
+    <section class="posttype-section glass-card">
+      <h2 class="card-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Publishing
+      </h2>
+      <div class="posttype-toggle">
+        <button id="postTypeNow" class="toggle-btn active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Publish Now
+        </button>
+        <button id="postTypeSchedule" class="toggle-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Schedule
+        </button>
+      </div>
+
+      <div id="scheduleSection" class="schedule-section hidden">
+        <div class="schedule-grid">
+          <div class="sched-field">
+            <label for="schedDate">Date</label>
+            <input type="date" id="schedDate" class="sched-input">
+          </div>
+          <div class="sched-field">
+            <label for="schedHour">Hour</label>
+            <select id="schedHour" class="sched-input">
+              <option>01</option><option>02</option><option>03</option><option>04</option>
+              <option>05</option><option>06</option><option>07</option><option>08</option>
+              <option>09</option><option>10</option><option>11</option><option>12</option>
+            </select>
+          </div>
+          <div class="sched-field">
+            <label for="schedMinute">Minute</label>
+            <select id="schedMinute" class="sched-input">
+              <option>00</option><option>05</option><option>10</option><option>15</option>
+              <option>20</option><option>25</option><option>30</option><option>35</option>
+              <option>40</option><option>45</option><option>50</option><option>55</option>
+            </select>
+          </div>
+          <div class="sched-field">
+            <label for="schedAmPm">AM/PM</label>
+            <select id="schedAmPm" class="sched-input">
+              <option>AM</option><option>PM</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publish Progress -->
+    <div id="publishProgressWrap" class="publish-progress-section hidden">
+      <div class="progress-wrap">
+        <div class="progress-bar"><div id="publishProgress" class="progress-fill"></div></div>
+        <span id="publishProgressText" class="progress-text">0%</span>
+      </div>
+    </div>
+
+    <!-- Publish Button -->
+    <div class="publish-wrap">
+      <button id="publishBtn" class="btn btn-primary btn-lg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Publish
+      </button>
+    </div>
+    </div><!-- end uploadView -->
+
+    <!-- History View -->
+    <div id="historyView" class="hidden">
+      <div class="glass-card">
+        <div id="bulkBar" class="bulk-bar hidden">
+          <label class="history-check">
+            <input type="checkbox" id="selectAllHistory"> Select All
+          </label>
+          <button id="deleteSelectedBtn" class="btn btn-danger btn-sm" disabled>Delete Selected (0)</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+        <div id="historyEmpty" class="history-empty hidden">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <p>No upload history yet</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-overlay">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button id="settingsClose" class="icon-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label for="webhookUrlInput" class="field-label">Webhook URL</label>
+        <input type="url" id="webhookUrlInput" class="text-input" placeholder="https://your-webhook-endpoint.com/...">
+        <p class="field-hint">All publish data will be sent to this endpoint.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="saveWebhookBtn" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thumbnail Zoom Modal -->
+  <div id="thumbZoomModal" class="modal-overlay">
+    <div class="zoom-container">
+      <button id="thumbZoomClose" class="icon-btn zoom-close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img id="thumbZoomImg" class="zoom-img" alt="Zoomed thumbnail">
+    </div>
+  </div>
+
+  <!-- Success Overlay -->
+  <div id="successOverlay" class="modal-overlay">
+    <div class="success-card glass-card">
+      <div class="success-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h2>Published Successfully!</h2>
+      <p>Your video has been sent to the webhook endpoint.</p>
+      <button id="newUploadBtn" class="btn btn-primary btn-lg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        New Upload
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Character counter
+    document.getElementById('captionInput').addEventListener('input', function() {
+      document.getElementById('charCount').textContent = this.value.length;
+    });
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
